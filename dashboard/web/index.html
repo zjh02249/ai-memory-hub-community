@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>记忆星图 · Memory Atlas</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+  <script src="atlas.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<div id="shell">
+  <aside id="rail" aria-label="侧边栏">
+    <div class="brand"><img src="mark.svg" width="42" height="42" alt=""><div><strong>记忆星图</strong><small>MEMORY ATLAS</small></div></div>
+    <nav id="pages" aria-label="工作台">
+      <button data-page="orbit"><i data-icon="orbit"></i>星图总览</button>
+      <button data-page="library"><i data-icon="library"></i>记忆库<span id="total"></span></button>
+      <button data-page="history"><i data-icon="clock"></i>版本时间线</button>
+      <button data-page="pins"><i data-icon="star"></i>本次收藏<span id="pinTotal"></span></button>
+    </nav>
+    <div class="railHeading"><span>记忆来源</span><button id="allSources" title="清除来源筛选">全部</button></div>
+    <div id="sources" aria-label="按来源筛选"></div>
+    <div class="railFoot">
+      <button id="guide"><i data-icon="help"></i>使用指南<kbd>?</kbd></button>
+      <div class="security"><i data-icon="lock"></i><span>本机只读</span><small>v0.4.0</small></div>
+    </div>
+  </aside>
+  <button id="scrim" aria-label="收起导航" hidden></button>
+  <section class="workspace">
+    <header>
+      <button id="menu" class="icon" aria-label="展开导航"><i data-icon="menu"></i></button>
+      <div class="crumb">工作台<i data-icon="right"></i><b id="where">星图总览</b></div>
+      <label class="search"><i data-icon="search"></i><input id="query" type="search" autocomplete="off" spellcheck="false" maxlength="120" aria-label="搜索记忆" placeholder="搜索记忆、标签或正文…"><kbd>Ctrl K</kbd></label>
+      <div class="actions">
+        <span id="mode" class="badge">本地</span>
+        <button class="icon" id="refresh" title="重新读取归档 (Ctrl R)" aria-label="刷新归档"><i data-icon="refresh"></i></button>
+        <button class="icon" id="privacy" title="临时遮住内容 (Ctrl Shift H)" aria-label="临时隐藏"><i data-icon="eye"></i></button>
+      </div>
+    </header>
+    <main id="main">
+      <div id="notice" role="status" hidden></div>
+      <section id="overview" aria-label="概览">
+        <div id="stats"></div>
+        <div class="panels">
+          <section class="panel space">
+            <div class="mapTop"><h1><i data-icon="orbit"></i>记忆星图</h1><div class="seg" id="grouping"><button data-group="tool">按来源</button><button data-group="project">按项目</button></div></div>
+            <div id="universe" aria-label="记忆归属关系，可点击分组或单条记忆"></div>
+            <div class="mapBottom"><span><i class="sampleDot"></i>单条记忆<span class="legendHub"></span>记忆分组</span><div class="zoom"><button id="minus" title="缩小" aria-label="缩小"><i data-icon="minus"></i></button><button id="scale" title="重置视图">100%</button><button id="plus" title="放大" aria-label="放大"><i data-icon="plus"></i></button><button id="reset" title="居中适配" aria-label="居中适配"><i data-icon="fit"></i></button></div></div>
+          </section>
+          <section class="panel recent"><div class="recentHead"><h2><i data-icon="pulse"></i>最近更新</h2><button id="seeAll">查看全部<i data-icon="right"></i></button></div><div id="feed"></div></section>
+        </div>
+      </section>
+      <section id="listing" hidden>
+        <div class="listingTop"><h1 id="listTitle"></h1><span id="count"></span><div class="filters"><select id="projectFilter" aria-label="按项目筛选"></select><select id="categoryFilter" aria-label="按类别筛选"></select><select id="sort" aria-label="排序方式"><option value="new">最新优先</option><option value="old">最早优先</option><option value="name">标题顺序</option></select></div></div>
+        <div id="activeFilters"></div>
+        <div id="results"></div>
+        <div id="pagesBar"></div>
+      </section>
+    </main>
+    <footer><span class="live" id="status" role="status">正在连接本机…</span><span id="asOf"></span><button id="end" title="关闭本次会话"><i data-icon="power"></i>断开</button></footer>
+  </section>
+</div>
+<dialog id="reader" aria-label="记忆阅读器">
+  <div class="readerTop"><span id="readerSource"></span><button id="pin" class="icon" aria-label="本次收藏" title="本次收藏"><i data-icon="star"></i></button><button class="icon" id="hideReader" title="临时隐藏" aria-label="临时隐藏"><i data-icon="eye"></i></button><button id="closeReader" class="icon" title="关闭 (Esc)" aria-label="关闭阅读器"><i data-icon="close"></i></button></div>
+  <div class="readerInfo"><h2 id="readerTitle"></h2><div id="facts"></div></div>
+  <div id="readerTools"><div class="seg" id="viewMode"><button data-format="rich">阅读</button><button data-format="raw">原文</button><button data-format="diff">对比</button></div><select id="versions" aria-label="选择版本"></select></div>
+  <div id="bodyInfo"></div>
+  <article id="body" tabindex="0"></article>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+  <div class="modalHead"><h2 id="helpTitle">使用指南</h2><button class="icon" id="closeHelp" aria-label="关闭指南"><i data-icon="close"></i></button></div>
+  <div class="guideBody">
+    <h3>打开自己的记忆</h3><p>关闭演示窗口，把归档文件夹拖到 <code>memory-atlas.exe</code> 上。请选择包含 <code>.ai-memory-hub</code> 的归档根目录。读取真实归档需要 Python 3.10 或更高版本。</p>
+    <h3>点开星图</h3><p>每颗亮点对应一条记忆。点击分组查看该组的全部条目，点击亮点查看原文。滚轮缩放，拖动平移。连线仅表示分组归属。</p>
+    <h3>找到某次修改</h3><p>搜索覆盖标题、摘要、标签和当前正文。时间线可以打开历史版本。在阅读器中选择旧版本，点击「对比」查看它与当前原文的差异。</p>
+    <h3>本地会话</h3><p>只读访问。收藏与搜索保存在本次页面内，关闭页面后清空。遮屏只临时挡住内容。请勿分享启动链接或将本机端口映射到外网。</p>
+    <dl><dt>搜索</dt><dd>Ctrl K</dd><dt>重新读取</dt><dd>Ctrl R</dd><dt>临时隐藏</dt><dd>Ctrl Shift H</dd><dt>关闭详情或清除搜索</dt><dd>Esc</dd></dl>
+  </div>
+</dialog>
+<dialog id="veil" aria-label="内容已隐藏"><div class="veilBox"><img src="mark.svg" width="60" height="60" alt=""><h2 id="veilTitle">记忆已隐藏</h2><p id="veilNote">仅临时遮挡屏幕，未锁定本机。</p><button class="primary" id="reveal">继续浏览</button></div></dialog>
+<noscript>请启用本地 JavaScript 以浏览记忆。</noscript>
+</body>
+</html>

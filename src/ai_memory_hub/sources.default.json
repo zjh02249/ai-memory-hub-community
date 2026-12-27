@@ -1,0 +1,475 @@
+{
+  "version": 1,
+  "output_dir": "~/AI-Memory-Archive",
+  "watch": {
+    "poll_interval_seconds": 2.0,
+    "debounce_seconds": 1.5,
+    "reconcile_interval_seconds": 60.0,
+    "portable_snapshots": false,
+    "portable_snapshot_location": "private"
+  },
+  "archive_deleted": true,
+  "max_changelog_entries": 500,
+  "global_exclude_dirs": [
+    ".git",
+    ".omx",
+    ".codex-baseline",
+    "node_modules",
+    "__pycache__",
+    ".cache",
+    "cache",
+    "logs",
+    "backups",
+    "backup",
+    "tmp",
+    ".tmp",
+    ".ssh",
+    "secrets",
+    "credentials",
+    "chats",
+    "chat",
+    "sessions",
+    "db",
+    "databases",
+    ".ai-memory-hub",
+    ".ai-memory-hub-community",
+    ".gnupg",
+    ".aws",
+    ".azure",
+    ".kube",
+    ".venv",
+    "versions",
+    "restores",
+    "version-restores"
+  ],
+  "global_exclude_globs": [
+    "*.sqlite*",
+    "*.db",
+    "*.db-shm",
+    "*.db-wal",
+    "*.lock",
+    "*.log",
+    "*.bak",
+    "*.bak.*",
+    "*.bak-*",
+    "*.pem",
+    "*.key",
+    "*.p12",
+    "*.pfx",
+    ".env",
+    ".env.*",
+    "*secret*.json",
+    "*secret*.yaml",
+    "*secret*.yml",
+    "*secret*.txt",
+    "*credential*.json",
+    "*credential*.yaml",
+    "*credential*.yml",
+    "*credential*.txt",
+    "*token*.json",
+    "*auth*.json",
+    "session-owner.json",
+    "prompt-routing-state.json",
+    "*secret*.md",
+    "credentials.md",
+    "credential.md",
+    "token.md",
+    "tokens.md",
+    "*password*.md",
+    "*private-key*",
+    "*.jsonl",
+    "*.db*",
+    "*.key.*",
+    "*.pem.*",
+    "*.p8",
+    "*.jks",
+    "*.kdbx",
+    "*.ovpn",
+    "*.zip",
+    "*.dpapi",
+    "id_rsa*",
+    "id_ed25519*",
+    "*api-key*",
+    "*api_key*",
+    "*access_token*",
+    "*access-token*",
+    "*session-token*"
+  ],
+  "project_aliases": {},
+  "sources": [
+    {
+      "id": "claude-project-memories",
+      "tool": "claude-code",
+      "tool_label": "Claude Code",
+      "adapter": "claude_projects",
+      "root": "~/.claude/projects",
+      "category": "memory",
+      "scope": "project",
+      "include_exts": [
+        ".md",
+        ".txt"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "claude-global-rules",
+      "tool": "claude-code",
+      "tool_label": "Claude Code",
+      "adapter": "directory",
+      "root": "~/.claude/rules",
+      "category": "rule",
+      "scope": "global",
+      "include_exts": [
+        ".md",
+        ".mdc",
+        ".txt"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "claude-global-instruction",
+      "tool": "claude-code",
+      "tool_label": "Claude Code",
+      "adapter": "single_file",
+      "root": "~/.claude/CLAUDE.md",
+      "category": "rule",
+      "scope": "global",
+      "include_exts": [
+        ".md"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "codex-memories-v1",
+      "tool": "codex",
+      "tool_label": "Codex",
+      "adapter": "codex_memories",
+      "root": "~/.codex/memories",
+      "category": "memory",
+      "scope": "global",
+      "include_exts": [
+        ".md"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "codex-memories-v2-core",
+      "tool": "codex",
+      "tool_label": "Codex",
+      "adapter": "codex_memories",
+      "root": "~/.codex/memories_v2",
+      "category": "memory",
+      "scope": "global",
+      "include_exts": [
+        ".md"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "codex-global-agents",
+      "tool": "codex",
+      "tool_label": "Codex",
+      "adapter": "single_file",
+      "root": "~/.codex/AGENTS.md",
+      "category": "rule",
+      "scope": "global",
+      "include_exts": [
+        ".md"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "codex-global-rules",
+      "tool": "codex",
+      "tool_label": "Codex",
+      "adapter": "directory",
+      "root": "~/.codex/rules",
+      "category": "rule",
+      "scope": "global",
+      "include_exts": [
+        ".md",
+        ".rules",
+        ".txt"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "qoder-memories",
+      "tool": "qoder",
+      "tool_label": "Qoder",
+      "adapter": "qoder_memories",
+      "root": "~/.qoder/memories",
+      "category": "memory",
+      "scope": "project",
+      "include_exts": [
+        ".md",
+        ".txt"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "qoder-cn-memories",
+      "tool": "qoder-cn",
+      "tool_label": "Qoder CN",
+      "adapter": "qoder_memories",
+      "root": "~/.qoder-cn/memories",
+      "category": "memory",
+      "scope": "project",
+      "include_exts": [
+        ".md",
+        ".txt"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "qoder-cn-feedback-memory",
+      "tool": "qoder-cn",
+      "tool_label": "Qoder CN",
+      "adapter": "qoder_flat_memory",
+      "root": "~/.qoder-cn/memory",
+      "category": "feedback",
+      "scope": "global",
+      "include_exts": [
+        ".md",
+        ".txt"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "qoder-cn-project-memories",
+      "tool": "qoder-cn",
+      "tool_label": "Qoder CN",
+      "adapter": "claude_projects",
+      "root": "~/.qoder-cn/projects",
+      "category": "memory",
+      "scope": "project",
+      "include_exts": [
+        ".md",
+        ".txt"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "qoder-cn-workspace-memories",
+      "tool": "qoder-cn",
+      "tool_label": "Qoder CN",
+      "adapter": "claude_projects",
+      "root": "~/.qoder-cn/workspace",
+      "category": "memory",
+      "scope": "project",
+      "include_exts": [
+        ".md",
+        ".txt"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "gemini-global-instruction",
+      "tool": "gemini",
+      "tool_label": "Gemini / Antigravity",
+      "adapter": "single_file",
+      "root": "~/.gemini/GEMINI.md",
+      "category": "rule",
+      "scope": "global",
+      "include_exts": [
+        ".md"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "antigravity-knowledge",
+      "tool": "gemini",
+      "tool_label": "Gemini / Antigravity",
+      "adapter": "directory",
+      "root": "~/.gemini/antigravity/knowledge",
+      "category": "memory",
+      "scope": "global",
+      "include_exts": [
+        ".md"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "deepseek-harness-agents",
+      "tool": "deepseek-harness",
+      "tool_label": "DeepSeek Harness",
+      "adapter": "single_file",
+      "root": "~/.dsh/AGENTS.md",
+      "category": "rule",
+      "scope": "global",
+      "include_exts": [
+        ".md"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "zcode-agents",
+      "tool": "zcode",
+      "tool_label": "ZCode",
+      "adapter": "single_file",
+      "root": "~/.zcode/AGENTS.md",
+      "category": "rule",
+      "scope": "global",
+      "include_exts": [
+        ".md"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "zcode-cli-memories",
+      "tool": "zcode",
+      "tool_label": "ZCode",
+      "adapter": "claude_projects",
+      "root": "~/.zcode/cli/memories/projects",
+      "category": "memory",
+      "scope": "project",
+      "include_exts": [
+        ".md",
+        ".txt"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "orca-bot-memories",
+      "tool": "orca",
+      "tool_label": "Orca",
+      "adapter": "orca_bots",
+      "root": "~/.orca/bots",
+      "category": "memory",
+      "scope": "global",
+      "include_exts": [
+        ".md",
+        ".txt"
+      ],
+      "enabled": false,
+      "max_depth": 2
+    },
+    {
+      "id": "pi-agent-memories",
+      "tool": "pi-agent",
+      "tool_label": "Pi Agent",
+      "adapter": "directory",
+      "root": "~/.pi/agent/memory",
+      "category": "memory",
+      "scope": "global",
+      "include_exts": [
+        ".md",
+        ".txt"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "openclaw-agents",
+      "tool": "openclaw",
+      "tool_label": "OpenClaw / AutoClaw",
+      "adapter": "single_file",
+      "root": "~/.openclaw-autoclaw/workspace/AGENTS.md",
+      "category": "rule",
+      "scope": "global",
+      "include_exts": [
+        ".md"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "openclaw-playbook",
+      "tool": "openclaw",
+      "tool_label": "OpenClaw / AutoClaw",
+      "adapter": "single_file",
+      "root": "~/.openclaw-autoclaw/workspace/.cluster/expert-playbook.md",
+      "category": "memory",
+      "scope": "global",
+      "include_exts": [
+        ".md"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "augment-rules",
+      "tool": "augment",
+      "tool_label": "Augment",
+      "adapter": "directory",
+      "root": "~/.augment/rules",
+      "category": "rule",
+      "scope": "global",
+      "include_exts": [
+        ".md",
+        ".mdc",
+        ".txt"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "cursor-rules",
+      "tool": "cursor",
+      "tool_label": "Cursor",
+      "adapter": "directory",
+      "root": "~/.cursor/rules",
+      "category": "rule",
+      "scope": "global",
+      "include_exts": [
+        ".md",
+        ".mdc",
+        ".txt"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "windsurf-memories",
+      "tool": "windsurf",
+      "tool_label": "Windsurf",
+      "adapter": "directory",
+      "root": "~/.codeium/windsurf/memories",
+      "category": "memory",
+      "scope": "global",
+      "include_exts": [
+        ".md",
+        ".txt"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "opencode-instructions",
+      "tool": "opencode",
+      "tool_label": "OpenCode",
+      "adapter": "single_file",
+      "root": "~/.config/opencode/AGENTS.md",
+      "category": "rule",
+      "scope": "global",
+      "include_exts": [
+        ".md"
+      ],
+      "enabled": false
+    },
+    {
+      "id": "qoder-cn-rules",
+      "tool": "qoder-cn",
+      "tool_label": "Qoder CN",
+      "adapter": "directory",
+      "root": "~/.qoder-cn/rules",
+      "category": "rule",
+      "scope": "global",
+      "include_exts": [
+        ".md",
+        ".mdc",
+        ".rules"
+      ],
+      "max_depth": 2,
+      "enabled": false
+    },
+    {
+      "id": "autoclaw-agent-memories",
+      "tool": "openclaw",
+      "tool_label": "OpenClaw / AutoClaw",
+      "adapter": "openclaw_agents",
+      "root": "~/.openclaw-autoclaw/agents",
+      "category": "memory",
+      "scope": "global",
+      "include_exts": [
+        ".md"
+      ],
+      "max_depth": 0,
+      "enabled": false
+    }
+  ]
+}
